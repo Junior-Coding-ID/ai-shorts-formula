@@ -1,36 +1,28 @@
-# Best AI Shorts Formula — Lock Hook, Caption & Retention
+# Best AI Shorts Formula — Lock, Hook, Caption & Retention
 
-[![make.fun bounty](https://make.fun/badge/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703.svg)](https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703)
+[![make.fun](https://make.fun/badge/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703.svg)](https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703)
 [![rank](https://make.fun/badge/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703/Junior-Coding-ID/ai-shorts-formula/rank.svg)](https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703)
 [![reward](https://make.fun/badge/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703/Junior-Coding-ID/ai-shorts-formula/reward.svg)](https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703)
 
-A formula for making AI Shorts that another creator could rerun the next day —
-applied beat by beat to "I Let My AI Farm a Testnet While I Slept", a 30-second
-faceless Short.
+Entry for the [make.fun bounty](https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703): a compact, repeatable formula for AI Shorts — hook template, caption system and retention beats — applied beat by beat to the example Short "I Let My AI Farm a Testnet While I Slept".
 
-## The formula
+## The formula (280 characters, 1 line)
 
-> 0-2 Hook:06:00 alarm+wallet+18,"AI ran,1 fail"(loop);2-13:02/3:30/05 mint/swap/stake 1-line;13-21 Re-hook:RPC bug -6;21-30s:+12tETH,"Fix RPC?";Cap:word-by-word Inter60B y=68%,gold=num/red=fail(cue);SDXL832x1472/DPM++2M25/CFG5+Piper1x+WhisperV3+CapCut1080p30;Next:3 locks,new log
+> 0-2:06:00 alarm+wallet+18,"AI ran,1 fail" loop:why;2-13:02/3:30/05 mint/swap/stake 1ln;13-22 Rehook:RPC bug-6;22-30:+12tETH,"Fix RPC?"->0s;Cap:word/word Inter60B y68%,gold=num:proof,red=err:risk;SDXL832x1472/DPM++2M25/CFG5+Piper1x+WhisperV3+CapCut1080p30,cut/2s;Next:3locks,new tx
 
-278 characters, one line. It locks the hook (exact 0–2s opening frame, first line,
-and open loop), the caption system (word-by-word, Inter 60B at y=68%, gold for
-numbers and red for fails — with the cue that explains why), the retention beat
-map (02:00 / 03:30 / 05:00 one line each, a re-hook at 13–21s, and a final beat
-that pays off the loop), and the exact tool chain (SDXL, DPM++ 2M, CFG 5, Piper,
-Whisper V3, CapCut 1080p30) — ending with how the three locks carry into the
-next Short in the series.
-
-## Files
-
-- `entry.txt` — the entry, exactly 278 characters, one line, no trailing newline.
-- `main.ts` — reads `entry.txt` (resolved from its own location), validates it is
-  1–280 characters, and writes it to `/output/entry.txt` (or `./output/entry.txt`
-  if `/output` is unavailable), then reads it back and checks it is byte-identical.
+- **0–2s hook:** 06:00 alarm + wallet +18, "AI ran, 1 fail" — the open loop asks *why*.
+- **2–13s beats:** 02:00 / 03:30 / 05:00 mint / swap / stake, one line each.
+- **13–22s re-hook:** RPC bug −6.
+- **22–30s payoff:** +12tETH, "Fix RPC?" loops back to 0s.
+- **Captions:** word-by-word, Inter 60B, y 68%; gold = number:proof, red = error:risk.
+- **Tool chain:** SDXL 832×1472 / DPM++ 2M 25 / CFG 5 + Piper 1x + Whisper V3 + CapCut 1080p30, cut every 2s.
+- **Series lock:** next Short = 3 locks, new tx.
 
 ## Run
 
 ```sh
-node main.ts
+node main.ts   # validates the 1–280 char gate, writes /output/entry.txt
+node test-gate.ts  # 13 edge-case checks against the gate
 ```
 
-No dependencies, no arguments. Node.js only.
+`main.ts` reads `entry.txt`, validates it (1–280 chars, single line, ASCII, no leading/trailing whitespace), and writes it byte-for-byte to `/output/entry.txt`.

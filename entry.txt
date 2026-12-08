@@ -1,1 +1,1 @@
-0-2 Hook:06:00 alarm+wallet+18,"AI ran,1 fail"(loop);2-13:02/3:30/05 mint/swap/stake 1-line;13-21 Re-hook:RPC bug -6;21-30s:+12tETH,"Fix RPC?";Cap:word-by-word Inter60B y=68%,gold=num/red=fail(cue);SDXL832x1472/DPM++2M25/CFG5+Piper1x+WhisperV3+CapCut1080p30;Next:3 locks,new log
+0-2:06:00 alarm+wallet+18,"AI ran,1 fail" loop:why;2-13:02/3:30/05 mint/swap/stake 1ln;13-22 Rehook:RPC bug-6;22-30:+12tETH,"Fix RPC?"->0s;Cap:word/word Inter60B y68%,gold=num:proof,red=err:risk;SDXL832x1472/DPM++2M25/CFG5+Piper1x+WhisperV3+CapCut1080p30,cut/2s;Next:3locks,new tx
