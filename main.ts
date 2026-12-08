@@ -60,7 +60,12 @@ function main(): void {
   writeFileSync(OUT_PATH, raw, "utf-8");
 
   const digest = createHash("sha256").update(raw, "utf-8").digest("hex");
-  console.log(`OK chars=${chars} sha256=${digest}`);
+  // Word count + remaining headroom to the 280-char limit: useful telemetry
+  // for the formula author (words are split on whitespace; the formula has
+  // no spaces inside its semicolon-delimited beats, so this counts tokens).
+  const words = raw.trim().split(/\s+/).filter(Boolean).length;
+  const remaining = MAX_CHARS - chars;
+  console.log(`OK chars=${chars} words=${words} remaining=${remaining} sha256=${digest}`);
   console.log(`Wrote ${OUT_PATH}`);
 }
 
