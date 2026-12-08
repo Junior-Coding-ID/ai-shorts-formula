@@ -10,6 +10,12 @@ const entry = entryBuf.toString("utf8");
 if (entry.length < 1 || entry.length > 280) {
   throw new Error(`entry length ${entry.length} out of range 1-280`);
 }
+if (entry.includes("\n") || entry.includes("\r")) {
+  throw new Error("entry must be a single line: no newline characters allowed");
+}
+if (entry !== entry.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace (a stray space on paste changes the length)");
+}
 
 let outPath: string;
 try {
@@ -24,7 +30,9 @@ try {
 }
 
 const backBuf = readFileSync(outPath);
-if (!backBuf.equals(entryBuf)) {
-  throw new Error("read-back mismatch: output is not byte-identical to entry.txt");
+if (backBuf.length !== entryBuf.length || !backBuf.equals(entryBuf)) {
+  throw new Error(
+    `read-back mismatch: output is not byte-identical to entry.txt (output ${backBuf.length} bytes, entry ${entryBuf.length} bytes)`
+  );
 }
-console.log(`OK: wrote ${entry.length} chars to ${outPath}`);
+console.log(`OK: wrote ${entry.length} chars (${entryBuf.length} bytes) to ${outPath}`);
